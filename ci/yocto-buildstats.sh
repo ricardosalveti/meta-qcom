@@ -52,8 +52,8 @@ CMD="$CMD --sort duration"
 CMD="$CMD --highlight 0"
 # buildstats log folder
 CMD="$CMD $BUILDSTATS"
-# show and save it to
-CMD="$CMD | tee buildstats.log"
 
 echo $CMD
-eval $CMD
+# save it and then show it, a pipe to tee would hide the exit status
+eval $CMD > buildstats.log
+cat buildstats.log
