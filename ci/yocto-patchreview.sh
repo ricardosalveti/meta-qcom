@@ -25,5 +25,5 @@ _is_dir "$WORK_DIR"
 $WORK_DIR/oe-core/scripts/contrib/patchreview.py -v -b -j status.json $REPO_DIR
 
 # return an error if any malformed patch is found
-cat $WORK_DIR/build/status.json |
+cat status.json |
     python3 -c "import json,sys;obj=json.load(sys.stdin); sys.exit(1) if 'malformed-sob' in obj[-1] or 'malformed-upstream-status' in obj[-1] else sys.exit(0)"
