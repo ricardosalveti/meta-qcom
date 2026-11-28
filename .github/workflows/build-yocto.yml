@@ -792,7 +792,7 @@ jobs:
           pattern: build-url*
 
   github-cache-save:
-    needs: [github-cache-check, compile_stage3, compile_uboot, compile_sdk, testimage]
+    needs: [github-cache-check, yocto-run-checks, compile_stage3, compile_uboot, compile_sdk, testimage]
     if: |
       github.repository_owner == 'qualcomm-linux' &&
       inputs.skip_if_github_cached == true &&
