@@ -131,6 +131,12 @@ create_qcomflash_pkg() {
             install -m 0644 ${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/${QCOM_CDT_FILE}.bin cdt.bin
         fi
 
+        # programmer of the CDT package
+        if [ -d "${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/cdt" ]; then
+            install -d cdt
+            find "${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/cdt" -maxdepth 1 -type f -exec install -m 0644 {} cdt \;
+        fi
+
         # boot firmware
         for bfw in `find ${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR} -maxdepth 1 -type f \
                 \( -name '*.elf' ! -name 'abl2esp*.elf' ! -name 'xbl_config*.elf' ! -name 'uefi_dtbs_*.elf' ! -name 'uefi.elf' \) -o \
@@ -229,6 +235,12 @@ create_qcomflash_pkg() {
             if [ -n "${QCOM_CDT_FILE}" ] && \
                     [ -e "${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/spinor/${QCOM_CDT_FILE}.bin" ]; then
                 install -m 0644 ${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/spinor/${QCOM_CDT_FILE}.bin spinor/cdt.bin
+            fi
+
+            # programmer of the CDT package
+            if [ -d "${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/spinor/cdt" ]; then
+                install -d spinor/cdt
+                find "${DEPLOY_DIR_IMAGE}/${QCOM_BOOT_FILES_SUBDIR}/spinor/cdt" -maxdepth 1 -type f -exec install -m 0644 {} spinor/cdt \;
             fi
 
             # uefi dtb
